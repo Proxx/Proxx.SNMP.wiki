@@ -1,124 +1,156 @@
-### .NAME     
->    Invoke-SnmpWalk
-        
-        
-### .SYNOPSIS     
->    Invoke-SnmpWalk returnes all object within the subtree from snmp       
-        
-        
-### .PARAMETERS      
-```      
-      
--Community <String>
-    
-    Required?                    false
-    Position?                    named
-    Default value                public
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
+### Name
+>###    Invoke-SnmpWalk
 
--Force [<SwitchParameter>]
-    This lets the Walk operation break out of the subtree and returns all OID's until node returns NULL
-    
-    Required?                    false
-    Position?                    named
-    Default value                False
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
-
--IpAddress <String[]>
-    This parameter contains the node address of the agent.
-    
-    Required?                    true
-    Position?                    1
-    Default value                
-    Accept pipeline input?       true (ByValue, ByPropertyName)
-    Accept wildcard characters?  false
-    
-
--OID <String>
-    this variable contains the OID (Object IDentifier)
-    
-    Required?                    false
-    Position?                    2
-    Default value                1.3.6.1
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
-
--Port <Int32>
-    
-    Required?                    false
-    Position?                    named
-    Default value                161
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
-
--Retry <Int32>
-    
-    Required?                    false
-    Position?                    named
-    Default value                1
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
-
--TimeOut <Int32>
-    
-    Required?                    false
-    Position?                    named
-    Default value                2000
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-    
-
--Version <String>
-    
-    Required?                    false
-    Position?                    named
-    Default value                2
-    Accept pipeline input?       false
-    Accept wildcard characters?  false
-      
-```      
-
-### .INPUTS        
->    System.String       
-         
-### .OUTPUTS      
-
-### .EXAMPLES      
-```      
--------------------------- EXAMPLE 1 --------------------------
-
-PS C:\>| Invoke-SnmpWalk -IpAddress 192.168.1.100 -OID 1.3.6.1.2.1.1 | ft -AutoSize
+### .SYNOPSIS
+>    
 
 
-Node         OID               Type        Value                                                                                  
-----         ---               ----        -----                                                                                  
-192.168.1.100 1.3.6.1.2.1.1.1.0 OctetString HP ETHERNET
-192.168.1.100 1.3.6.1.2.1.1.2.0 ObjectId    1.3.6.1.4.1.11.2.3.9.1                                                                 
-192.168.1.100 1.3.6.1.2.1.1.3.0 TimeTicks   9d 0h 11m 24s 730ms
+### .PARAMETERS
+```
+    -IpAddress <string[]>
+        Specifies the address of the device.
+
+        Required?                    true
+        Position?                    0
+        Default value
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Accept wildcard characters?  false
+
+    -Address <string[]>
+        Specifies the address of the device.
+
+        This is an alias of the IpAddress parameter.
+
+        Required?                    true
+        Position?                    0
+        Default value
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Accept wildcard characters?  false
+
+    -ComputerName <string[]>
+        Specifies the address of the device.
+
+        This is an alias of the IpAddress parameter.
+
+        Required?                    true
+        Position?                    0
+        Default value
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Accept wildcard characters?  false
+
+    -IP <string[]>
+        Specifies the address of the device.
+
+        This is an alias of the IpAddress parameter.
+
+        Required?                    true
+        Position?                    0
+        Default value
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Accept wildcard characters?  false
+
+    -Node <string[]>
+        Specifies the address of the device.
+
+        This is an alias of the IpAddress parameter.
+
+        Required?                    true
+        Position?                    0
+        Default value
+        Accept pipeline input?       true (ByValue, ByPropertyName)
+        Accept wildcard characters?  false
+
+    -Oid <string>
+        Specifies the object identifier (OID). One or more object identifiers (OIDs) may be given as arguments.
+
+        Required?                    false
+        Position?                    2
+        Default value                1.3.6.1
+        Accept pipeline input?       true (ByPropertyName)
+        Accept wildcard characters?  false
+
+    -Community <string>
+        Specifies community string for SNMP communication. The default is "public".
+
+        Required?                    false
+        Position?                    named
+        Default value                public
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    -Port <int>
+        Specifies port used for SNMP communication. The default is "161".
+
+        Required?                    false
+        Position?                    named
+        Default value                161
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    -Retry <int>
+        Specifies ammount of times SNMP will retry to get values. The default is 1.
+
+        Required?                    false
+        Position?                    named
+        Default value                1
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    -TimeOut <int>
+        Determines how long Windows PowerShell waits for this command to complete. The default is 2seconds.
+
+        Required?                    false
+        Position?                    named
+        Default value                2000
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    -Version <SnmpVersion>
+        Specifies the SNMP Version used for the connection. The default is 2.
+
+        Possible values: Ver1, Ver2, Ver3
+
+        Required?                    false
+        Position?                    named
+        Default value                Ver2
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    -Force <SwitchParameter>
+        returns the next value even if Current OID is not Root of Parameter OID
+
+        Required?                    false
+        Position?                    named
+        Default value                False
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
 
 
+```
+### .INPUTS
+System.String[]
+
+    Specifies the address of the device.
+
+System.String
+
+    Specifies the object identifier (OID). One or more object identifiers (OIDs) may be given as arguments.
 
 
--------------------------- EXAMPLE 2 --------------------------
+### .NOTES
+```
+Proxx.SNMP
 
-PS C:\>"192.168.1.100", "192.168.1.104", "192.168.1.94" | Invoke-SnmpWalk -OID 1.3.6.1.2.1.1.1 | ft -AutoSize
+    Author: Marco van G. (Proxx) Website: www.Proxx.nl
 
 
-Node          OID               Type        Value                                                                                  
-----          ---               ----        -----                                                                                  
-192.168.1.100 1.3.6.1.2.1.1.1.0 OctetString HP ETHERNET
-192.168.1.104 1.3.6.1.2.1.1.1.0 OctetString SonicWALL NSA
-192.168.1.94  1.3.6.1.2.1.1.1.0 OctetString Digi Connect
+```
+### .RELATED LINKS
 
-```      
-         
-### .RELATED LINKS        
->     http://www.proxx.nl
-         
+
